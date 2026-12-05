@@ -1,0 +1,167 @@
+   public boolean mouseClicked(double var1, double var3, int var5) {
+      if (var5 == 0 && this.isOverCraftSource(this.toDesignX(var1), this.toDesignY(var3))) {
+         this.settings.setCraftFromNetwork(!this.settings.craftFromNetwork());
+         this.sendState();
+         return true;
+      }
+
+      Slot var6 = this.slotAtScreen(var1, var3);
+      if (var6 == null) {
+         // the cursor may sit in the few pixels between two squares: take the nearest one instead
+         // of letting vanilla resolve the click with the geometry of an unscaled window
+         var6 = this.nearestSlot(var1, var3, 4.0 * (double)this.uiScale);
+      }
+
+      this.hoveredSlot = var6;
+      if (var6 != null && hasShiftDown() && !hasControlDown()) {
+         // Shift click moves the whole stack out of a square. Held down with the button it keeps
+         // going: every square the cursor walks over is emptied too, until the button is released.
+         this.dragButton = -1;
+         this.dragSlots.clear();
+         this.servedStep.clear();
+         this.gestureStep = 0;
+         this.lastHoveredSlot = null;
+         this.shiftDrag = var5 == 0;
+         this.lastShiftSlot = var6;
+         this.quickMoveSlot(var6);
+         return true;
+      }
+
+      // ctrl + click on a network item: put its recipe into the crafting grid (JEI not required)
+      if (var6 != null && var5 == 0 && hasControlDown()
+         && var6.index < ((AbstractStorageMenu)this.menu).getViewSlotCount() && !var6.getItem().isEmpty()) {
+         this.requestCraftFor(var6.getItem());
+         return true;
+      }
+
+      // A stack on the cursor. Vanilla would switch to its "quick craft" mode and then hit test the
+      // slots again on release with its own coordinates, so we do the whole gesture ourselves and
+      // never hand the press to vanilla.
+      if ((var5 == 0 || var5 == 1) && !this.menu.getCarried().isEmpty()) {
+         if (var6 == null) {
+            // not on a slot: still let buttons, tabs and the search box work
+            return this.overWidget(var1, var3) ? super.mouseClicked(this.toDesignX(var1), this.toDesignY(var3), var5) : true;
+         }
+
+         this.dragButton = var5;
+         this.dragSlots.clear();
+         this.servedStep.clear();
+         this.gestureStep = 1;
+         this.lastHoveredSlot = var6;
+         this.dragSlots.add(var6);
+         this.servedStep.put(var6, 1);
+         if (var5 == 1) {
+            // right button answers at once: one item per square
+            this.placeInto(var6, true);
+         } else if (this.isResultSlot(var6)) {
+            this.placeInto(var6, false);
+         }
+
+         // left button waits for the release so that dragging can share the stack evenly
+         return true;
+      }
+
+      if (var6 != null && (var5 == 2 || var5 == 1 && hasControlDown())) {
+         int var7 = this.favoriteIndex(var6);
+         if (var7 >= 0) {
+            this.settings.toggleFavorite(var7);
+            this.sendState();
+            return true;
+         }
+      }
+
+      if (var6 != null && this.isTerminalSlot(var6)) {
+         // cursor is empty: pick the square up through our own hit test
+         this.clickSlot(var6, var5 == 1 ? 1 : 0, ClickType.PICKUP);
+         return true;
+      }
+
+      if (this.isOverSlotArea(var1, var3)) {
+         return true;
+      }
+
+      return super.mouseClicked(this.toDesignX(var1), this.toDesignY(var3), var5);
+   }
+
+   public boolean mouseReleased(double var1, double var3, int var5) {
+      if (this.shiftDrag) {
+         this.shiftDrag = false;
+         this.lastShiftSlot = null;
+         return true;
+      }
+
+      if (this.dragButton >= 0 && var5 == this.dragButton) {
+         if (this.dragButton == 0) {
+            this.placeSplit();
+         }
+
+         this.dragButton = -1;
+         this.dragSlots.clear();
+         this.servedStep.clear();
+         this.gestureStep = 0;
+         this.lastHoveredSlot = null;
+         return true;
+      }
+
+      if ((var5 == 0 || var5 == 1) && !this.menu.getCarried().isEmpty()) {
+         return true;
+      }
+
+      return super.mouseReleased(this.toDesignX(var1), this.toDesignY(var3), var5);
+   }
+
+   public boolean mouseDragged(double var1, double var3, int var5, double var6, double var8) {
+      if (this.shiftDrag && var5 == 0) {
+         if (!hasShiftDown()) {
+            this.shiftDrag = false;
+         } else {
+            Slot var10 = this.slotAtScreen(var1, var3);
+            if (var10 == null) {
+               var10 = this.nearestSlot(var1, var3, 4.0 * (double)this.uiScale);
+            }
+
+            if (var10 != null && var10 != this.lastShiftSlot) {
+               this.lastShiftSlot = var10;
+               if (this.isTerminalSlot(var10)) {
+                  // only the terminal's own squares are cleared this way: dragging across the
+                  // player's pocket or the network must not empty them by accident
+                  this.quickMoveSlot(var10);
+               }
+            }
+
+            return true;
+         }
+      }
+
+      if (this.dragButton >= 0 && var5 == this.dragButton) {
+         Slot var10 = this.slotAtScreen(var1, var3);
+         if (var10 != null && var10 != this.lastHoveredSlot) {
+            this.lastHoveredSlot = var10;
+            this.gestureStep++;
+            if (this.dragButton == 1) {
+               // Right button paints one item per square, and here is the difference from vanilla:
+               // a square may be served again once the cursor has walked over other squares since.
+               // One circle therefore puts 1 item in every cell, the second circle a second one and
+               // so on, without releasing the button. Three squares are needed in between, so a
+               // cursor shaking on the border between two cells cannot add anything.
+               int var11 = this.servedStep.getOrDefault(var10, -99);
+               if (this.gestureStep - var11 >= 3) {
+                  this.servedStep.put(var10, this.gestureStep);
+                  this.dragSlots.add(var10);
+                  this.placeInto(var10, true);
+               }
+            } else {
+               this.dragSlots.add(var10);
+            }
+         }
+
+         return true;
+      }
+
+      if ((var5 == 0 || var5 == 1) && !this.menu.getCarried().isEmpty()) {
+         return true;
+      }
+
+      return super.mouseDragged(this.toDesignX(var1), this.toDesignY(var3), var5, var6 / (double)this.uiScale, var8 / (double)this.uiScale);
+   }
+

@@ -1,0 +1,6 @@
+[08Nov2026 21:28:23.060] [main/DEBUG] [io.netty.util.internal.logging.InternalLoggerFactory/]: Using SLF4J as the default logging frameworkinecraftFormatting
+[08Nov2026 21:28:23.064] [main/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simpleinecraftFormatting
+[08Nov2026 21:28:23.064] [main/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4inecraftFormatting
+[08Nov2026 21:28:26.804] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDERR]: out-after=net.minecraft.server.LoggedPrintStreaminecraftFormatting
+[08Nov2026 21:28:26.805] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: PLAIN-STDOUT-AFTER-BOOTSTRAPinecraftFormatting
+[08Nov2026 21:28:26.805] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDERR]: PLAIN-STDERR-AFTER-BOOTSTRAPinecraftFormatting

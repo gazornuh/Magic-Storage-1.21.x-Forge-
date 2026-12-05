@@ -1,0 +1,46 @@
+[01Nov2026 19:25:03.986] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: bootstrap done, items=1333
+[01Nov2026 19:25:03.988] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   insert full stack into empty storage
+[01Nov2026 19:25:03.988] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   used slots == 1
+[01Nov2026 19:25:03.989] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   count == 64
+[01Nov2026 19:25:03.989] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   second insert merges into new stack
+[01Nov2026 19:25:03.990] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   total diamonds == 84
+[01Nov2026 19:25:03.990] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   fills the remaining free slot
+[01Nov2026 19:25:03.990] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   full storage rejects new type
+[01Nov2026 19:25:03.991] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   extract 10 diamonds
+[01Nov2026 19:25:03.991] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   extract across stacks
+[01Nov2026 19:25:03.992] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   extract everything
+[01Nov2026 19:25:03.992] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   simulate does not modify
+[01Nov2026 19:25:03.993] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   query by name
+[01Nov2026 19:25:03.994] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   query by id
+[01Nov2026 19:25:03.994] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   query by mod
+[01Nov2026 19:25:03.995] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   query mismatch
+[01Nov2026 19:25:03.999] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   view has 20 matched
+[01Nov2026 19:25:04.000] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   view pages == 2
+[01Nov2026 19:25:04.001] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   page 0 slot 0 filled
+[01Nov2026 19:25:04.005] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   page 1 has 2 items
+[01Nov2026 19:25:04.006] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   zero capacity rejects everything
+[01Nov2026 19:25:04.007] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   extractFromSlot takes from the given slot
+[01Nov2026 19:25:04.007] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   view extract returns items
+[01Nov2026 19:25:04.008] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   view slot cleared
+[01Nov2026 19:25:04.008] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   network emptied too
+[01Nov2026 19:25:04.009] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   view insert into network
+[01Nov2026 19:25:04.011] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   page clamped to last page
+[01Nov2026 19:25:04.030] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   nbt round trip
+[01Nov2026 19:25:04.033] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   coal is fuel
+[01Nov2026 19:25:04.034] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   stone is not fuel
+[01Nov2026 19:25:04.034] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   coal burns for 1600 ticks
+[01Nov2026 19:25:04.034] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   tag stream is safe
+[01Nov2026 19:25:04.035] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   unmerged shows 3 stacks
+[01Nov2026 19:25:04.036] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged shows 1 entry
+[01Nov2026 19:25:04.036] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged count is 192
+[01Nov2026 19:25:04.036] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   single click only takes one stack
+[01Nov2026 19:25:04.037] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged view keeps the rest
+[01Nov2026 19:25:04.037] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   second click takes another stack
+[01Nov2026 19:25:04.037] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged view counts down
+[01Nov2026 19:25:04.037] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   network is empty again
+[01Nov2026 19:25:04.037] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged view slot cleared
+[01Nov2026 19:25:04.038] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged view empty after refresh
+[01Nov2026 19:25:04.038] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged keeps two types
+[01Nov2026 19:25:04.038] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged total of diamonds
+[01Nov2026 19:25:04.038] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: [ok]   merged total of emeralds
+[01Nov2026 19:25:04.039] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: ALL TESTS PASSED

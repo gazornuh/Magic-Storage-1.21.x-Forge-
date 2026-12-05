@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "magicstorage:storage_unit",
+    "magicstorage:storage_heart",
+    "magicstorage:storage_access",
+    "magicstorage:crafting_access",
+    "magicstorage:smelting_access"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "magicstorage:storage_unit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "magicstorage:remote_access"
+  }
+}

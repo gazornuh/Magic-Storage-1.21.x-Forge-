@@ -1,0 +1,3 @@
+[08Nov2026 21:28:26.804] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDERR]: out-after=net.minecraft.server.LoggedPrintStreaminecraftFormatting
+[08Nov2026 21:28:26.805] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDOUT]: PLAIN-STDOUT-AFTER-BOOTSTRAPinecraftFormatting
+[08Nov2026 21:28:26.805] [main/INFO] [net.minecraft.server.LoggedPrintStream/]: [STDERR]: PLAIN-STDERR-AFTER-BOOTSTRAPinecraftFormatting

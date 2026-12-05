@@ -1,0 +1,11 @@
+package com.arena.magicstorage.client;
+
+import com.arena.magicstorage.menu.CraftingAccessMenu;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+
+public class CraftingAccessScreen extends AbstractStorageScreen<CraftingAccessMenu> {
+   public CraftingAccessScreen(CraftingAccessMenu var1, Inventory var2, Component var3) {
+      super(var1, var2, var3);
+   }
+}

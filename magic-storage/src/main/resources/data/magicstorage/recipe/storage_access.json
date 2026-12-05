@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "U": {
+      "item": "magicstorage:storage_unit"
+    }
+  },
+  "pattern": [
+    " A ",
+    "AEA",
+    " U "
+  ],
+  "result": {
+    "count": 1,
+    "id": "magicstorage:storage_access"
+  }
+}
